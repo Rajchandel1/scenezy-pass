@@ -1,0 +1,2 @@
+openFeature=function(p,extra={}){if(gate)return;location.assign('features.html?'+new URLSearchParams({role:'organizer',page:p,org:owner,...extra}));};manage=function(i){let e=events[i];if(e)window.open('features.html?'+new URLSearchParams({role:'organizer',page:'Events',org:owner,event:e.id}),'_blank','noopener');};
+document.querySelectorAll('#overview .hero .secondary').forEach(b=>{b.style.setProperty('color','#fff','important')});

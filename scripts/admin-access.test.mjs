@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {adminEmails,isAdminEmail} from '../lib/admin-access.mjs';
+test('normalize and deduplicate whitelist',()=>assert.deepEqual(adminEmails(' ADMIN@EXAMPLE.COM,admin@example.com, '),['admin@example.com']));
+test('verified exact match only',()=>{const allow='admin@example.com';assert.equal(isAdminEmail({email:'Admin@example.com',email_confirmed_at:'yes'},allow),true);assert.equal(isAdminEmail({email:'admin@example.com'},allow),false);assert.equal(isAdminEmail({email:'xadmin@example.com',email_confirmed_at:'yes'},allow),false);assert.equal(isAdminEmail({email:'admin@example.com',email_confirmed_at:'yes'},''),false);});

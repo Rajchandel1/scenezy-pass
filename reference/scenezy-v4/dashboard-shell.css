@@ -1,0 +1,17 @@
+/* Keep the original navigation and brand in the dashboard, never in the center page. */
+body.dashboard-shell .bottom{display:flex!important;}
+body.dashboard-shell .main{padding-bottom:100px!important;min-width:0;}
+body.dashboard-shell .top{position:sticky;top:0;z-index:19;background:var(--paper,var(--bg,#f5f5f0));}
+body.dashboard-shell.gate-only .bottom{display:none!important;}
+body.dashboard-shell.dashboard-feature-active .main{padding-bottom:0!important;}
+#dashboardFeature{min-width:0;width:100%;margin:0;padding:0;}
+#dashboardFeature[hidden]{display:none!important;}
+.dashboard-feature-frame{display:block;border:0;width:100%;min-width:0;background:transparent;}
+body.dashboard-shell .physical-pass .pass-quantity{background:var(--acid,#d8ff3e);color:#151515;padding:5px 9px;border-radius:7px;font-weight:800;white-space:nowrap;}
+body.dashboard-shell .physical-pass .pass-brand{flex-wrap:wrap;}
+body.dashboard-shell .demo-owner-field{max-width:360px;margin:16px 0;}
+body.dashboard-shell #demoOwner{max-width:100%;width:100%;}
+body.dashboard-feature-active .demo-switch{position:relative;}
+@media(min-width:850px){body.dashboard-shell .bottom{border-radius:0;}}
+
+body.dashboard-shell .physical-pass[data-action]{cursor:pointer;}
