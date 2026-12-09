@@ -1,0 +1,1 @@
+import './style.css';import './v4-live.css';export const metadata={title:'Scenezy — Find your scene',description:'Discover events and book your next experience.'};export default function Layout({children}){return <html lang="en"><body>{children}</body></html>}

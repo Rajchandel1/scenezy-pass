@@ -1,0 +1,3 @@
+openFeature=function(p){location.assign('features.html?'+new URLSearchParams({role:'admin',page:p}));};const v3Setting=changeSetting;changeSetting=function(k,v){if(k==='approval'){toast('Event approval is mandatory');render();return}v3Setting(k,v)};const v3Apply=applyAction;applyAction=function(type,id,next){if(type==='events'&&next==='Live'&&find(type,id)?.status!=='Pending'){toast('Event must be submitted for approval first');return}v3Apply(type,id,next)};
+
+const devLink=document.createElement("a");devLink.href="developer.html";devLink.textContent="Developer studio ↗";devLink.style.cssText="display:block;padding:12px;color:inherit;font-weight:700";$("sidebar").append(devLink);

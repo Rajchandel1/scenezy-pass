@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function Admin(){return <div className="v8-landing"><main className="portal-landing"><section className="hero"><div className="eyebrow">RESTRICTED ACCESS</div><h1>Scenezy <em>Admin.</em></h1><p>Authorized platform administrators only.</p><Link className="portal-cta" href="/admin/dashboard">Continue to admin login</Link></section><Link href="/">Return to Scenezy</Link></main></div>;}

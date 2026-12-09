@@ -1,0 +1,3 @@
+window.SZ={async api(path,body){const res=await fetch('/api/'+path,body===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});let d;try{d=await res.json()}catch{throw Error('Server response unavailable')}if(!res.ok)throw Error(d.error||'Request failed');return d;},ready(){document.body.classList.add('scenezy-ready')},async login(portal){location.assign((await this.api('oauth',{portal})).url)}};
+
+window.addEventListener("error",()=>{const loading=document.querySelector(".scenezy-loading");if(loading&&!document.body.classList.contains("scenezy-ready"))loading.textContent="Scenezy could not load. Refresh the page or check the console.";});

@@ -1,0 +1,3 @@
+import {supabase} from '../../../lib/supabase.mjs';
+import {NextResponse} from 'next/server';
+export async function GET(req){const q=new URL(req.url).searchParams;const code=q.get('code');const portal=q.get('portal');const target=portal==='partner'?'/partner/dashboard':portal==='admin'?'/admin/dashboard':'/';const origin=process.env.APP_ORIGIN;if(!origin)return new Response('Application origin not configured',{status:503});if(code){const s=await supabase();const {error}=await s.auth.exchangeCodeForSession(code);if(!error)return NextResponse.redirect(new URL(target,origin));}return NextResponse.redirect(new URL((portal==='partner'?'/partner':portal==='admin'?'/admin':'/')+'?auth=failed',origin));}
