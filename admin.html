@@ -772,13 +772,11 @@ svg {
 }
 
 .filter-row {
-  display: flex;
-
-  gap: 7px;
-
-  overflow-x: auto;
-
-  scrollbar-width: none;
+display: flex;
+gap: 7px;
+overflow-x: auto;
+scrollbar-width: none;
+width: 100%;
 }
 
 .filter-row::-webkit-scrollbar {
@@ -1102,20 +1100,19 @@ svg {
 }
 
 .lead-card {
-  padding: 13px;
-
-  border:
-    1px solid
-    var(--line);
-
-  border-radius: 17px;
-
-  background:
-    linear-gradient(
-      150deg,
-      rgba(25,26,34,.94),
-      rgba(15,16,22,.96)
-    );
+padding: 13px;
+border:
+1px solid
+var(--line);
+border-radius: 17px;
+background:
+linear-gradient(
+150deg,
+rgba(25,26,34,.94),
+rgba(15,16,22,.96)
+);
+min-width: 0;
+overflow: hidden;
 }
 
 .lead-head {
@@ -1151,14 +1148,12 @@ svg {
 }
 
 .lead-main b {
-  display: block;
-
-  overflow: hidden;
-
-  white-space: nowrap;
-  text-overflow: ellipsis;
-
-  font-size: 12px;
+display: block;
+overflow: hidden;
+white-space: nowrap;
+text-overflow: ellipsis;
+font-size: 12px;
+min-width: 0;
 }
 
 .lead-ref {
@@ -1193,12 +1188,11 @@ svg {
 }
 
 .lead-details {
-  display: flex;
-  flex-wrap: wrap;
-
-  gap: 5px;
-
-  margin-top: 11px;
+display: flex;
+flex-wrap: wrap;
+gap: 5px;
+margin-top: 11px;
+min-width: 0;
 }
 
 .lead-tag {
@@ -1278,22 +1272,26 @@ svg {
 ========================================================= */
 
 .settings-grid {
-  display: grid;
-
-  gap: 10px;
+display: grid;
+gap: 10px;
+width: 100%;
+max-width: 100%;
+overflow: hidden;
 }
 
 .setting-block {
-  padding: 14px;
-
-  border:
-    1px solid
-    var(--line);
-
-  border-radius: 17px;
-
-  background:
-    var(--surface);
+padding: 14px;
+border:
+1px solid
+var(--line);
+border-radius: 17px;
+background:
+var(--surface);
+width: 100%;
+max-width: 100%;
+box-sizing: border-box;
+overflow-wrap: break-word;
+word-break: break-word;
 }
 
 .setting-block h3 {
@@ -1319,29 +1317,24 @@ svg {
 }
 
 .code-preview {
-  max-height: 260px;
-
-  margin-top: 11px;
-
-  overflow: auto;
-
-  padding: 12px;
-
-  border-radius: 13px;
-
-  color: #bac6ff;
-
-  background: #08090d;
-
-  border:
-    1px solid
-    var(--line);
-
-  font:
-    9px/1.55
-    monospace;
-
-  white-space: pre-wrap;
+max-height: 260px;
+margin-top: 11px;
+overflow: auto;
+padding: 12px;
+border-radius: 13px;
+color: #bac6ff;
+background: #08090d;
+border:
+1px solid
+var(--line);
+font:
+9px/1.55
+monospace;
+white-space: pre-wrap;
+word-break: break-all;
+width: 100%;
+max-width: 100%;
+box-sizing: border-box;
 }
 
 

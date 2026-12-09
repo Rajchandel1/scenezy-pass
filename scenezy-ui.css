@@ -1,9 +1,7 @@
 [hidden]{display:none!important}
 .mark, #gate .mark, .tBrand .mark{background:transparent;border-radius:0;object-fit:contain;flex-shrink:0}
 button:disabled{cursor:wait;opacity:.65}
-select.pill{font-family:inherit;cursor:pointer;max-width:125px;padding-right:8px}
-select.pill option{background:#1a1a21;color:#f1ead9}
-select.pill:disabled{opacity:.5;cursor:wait}
+
 #eventHeading{flex-shrink:0}
 .evActions{display:flex;flex-direction:column;gap:6px;flex-shrink:0}
 button[aria-busy="true"]{display:inline-flex;align-items:center;justify-content:center;gap:10px}

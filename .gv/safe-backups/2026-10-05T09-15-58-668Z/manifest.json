@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "label": "update: remove the filter we dont need it ",
+  "createdAt": "2026-10-05T09:15:58.696Z",
+  "entries": [
+    {
+      "path": "index.html",
+      "existed": true,
+      "directory": false
+    },
+    {
+      "path": "scenezy-ui.css",
+      "existed": true,
+      "directory": false
+    }
+  ]
+}

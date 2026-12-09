@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "label": "update: in the index.html in user side theres a search page and in that add a filter option based on price",
+  "createdAt": "2026-10-05T09:01:07.168Z",
+  "entries": [
+    {
+      "path": "index.html",
+      "existed": true,
+      "directory": false
+    },
+    {
+      "path": "scenezy-ui.css",
+      "existed": true,
+      "directory": false
+    }
+  ]
+}

@@ -2043,21 +2043,21 @@ body::after {
 */
 
 .shareBtn {
-  color: #17171d;
-
-  border:
-    1px solid
-    rgba(255,255,255,.65);
-
-  background:
-    rgba(255,255,255,.92);
-
-  box-shadow:
-    0 7px 24px
-    rgba(0,0,0,.24);
-
-  backdrop-filter:
-    blur(12px);
+	color: #17171d !important;
+	border:
+		1px solid
+		rgba(255,255,255,.65);
+	background:
+		rgba(255,255,255,.92);
+	box-shadow:
+		0 7px 24px
+		rgba(0,0,0,.24);
+	backdrop-filter:
+		blur(12px);
+}
+.shareBtn:hover,
+.shareBtn:active {
+	color: #17171d !important;
 }
 
 .shareBtn .ic {
@@ -4779,26 +4779,25 @@ body::after {
 <body>
 
 <!-- ======================================================
-     SMALL LOADER
+SMALL LOADER
 ====================================================== -->
-
+<!--
 <div
-  class="scenezyLoader"
-  id="scenezyLoader"
+class="scenezyLoader"
+id="scenezyLoader"
 >
-
-  <video
-    class="loaderVideo"
-    id="loaderVideo"
-    src="/loader-video.mp4"
-    autoplay
-    muted
-    playsinline
-    webkit-playsinline
-    preload="auto"
-  ></video>
-
+<video
+class="loaderVideo"
+id="loaderVideo"
+src="/loader-video.mp4"
+autoplay
+muted
+playsinline
+webkit-playsinline
+preload="auto"
+></video>
 </div>
+-->
 
 
 <div id="app">
@@ -5035,35 +5034,25 @@ body::after {
 >
 
   <header class="screenHeader">
-
-    <button
-      class="iconBtn"
-      id="searchBack"
-    >
-
-      <svg class="ic" viewBox="0 0 24 24">
-        <path d="M15 5l-7 7 7 7"></path>
-      </svg>
-
-    </button>
-
-
-    <label class="searchBar">
-
-      <svg class="ic" viewBox="0 0 24 24">
-        <circle cx="11" cy="11" r="6.5"></circle>
-        <path d="M16 16l4.5 4.5"></path>
-      </svg>
-
-
-      <input
-        id="searchInput"
-        placeholder="Search garba, venue, area…"
-        autocomplete="off"
-      >
-
-    </label>
-
+  <button
+  class="iconBtn"
+  id="searchBack"
+  >
+  <svg class="ic" viewBox="0 0 24 24">
+  <path d="M15 5l-7 7 7 7"></path>
+  </svg>
+  </button>
+  <label class="searchBar">
+  <svg class="ic" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="6.5"></circle>
+  <path d="M16 16l4.5 4.5"></path>
+  </svg>
+  <input
+  id="searchInput"
+  placeholder="Search garba, venue, area…"
+  autocomplete="off"
+  >
+  </label>
   </header>
 
 
@@ -9324,78 +9313,58 @@ function animatedText(
 
 
 /* =========================================================
-   LOADER
+LOADER
 ========================================================= */
-
 const loader =
-  $("#scenezyLoader");
-
-
+$("#scenezyLoader");
 const loaderVideo =
-  $("#loaderVideo");
-
-
+$("#loaderVideo");
 function closeLoader() {
-
-  if (
-    loader.classList.contains(
-      "hide"
-    )
-  ) {
-
-    return;
-
-  }
-
-
-  loader.classList.add(
-    "hide"
-  );
-
-
-  try {
-
-    loaderVideo.pause();
-
-  } catch {}
-
+if (
+!loader ||
+loader.classList.contains(
+"hide"
+)
+) {
+return;
 }
-
-
-loaderVideo.addEventListener(
-  "ended",
-  closeLoader
+loader.classList.add(
+"hide"
 );
-
-
+try {
+loaderVideo?.pause();
+} catch {}
+}
+if (loaderVideo) {
 loaderVideo.addEventListener(
-  "error",
-  () => {
-
-    setTimeout(
-      closeLoader,
-      250
-    );
-
-  }
+"ended",
+closeLoader
 );
-
-
+loaderVideo.addEventListener(
+"error",
+() => {
+setTimeout(
+closeLoader,
+250
+);
+}
+);
+}
 window.addEventListener(
-  "load",
-  () => {
-
-    loaderVideo
-      .play()
-      .catch(
-        () => {
-
-          closeLoader();
-
-        }
-      );
-
-  }
+"load",
+() => {
+if (loaderVideo) {
+loaderVideo
+.play()
+.catch(
+() => {
+closeLoader();
+}
+);
+} else {
+closeLoader();
+}
+}
 );
 
 
@@ -12915,62 +12884,42 @@ vibeWheel.addEventListener(
 
 
 $("#ratingSave")
-  .onclick =
-  () => {
-
-    const rating =
-      RATINGS[
-        wheelIndex
-      ];
-
-
-    const all =
-      loadRatings();
-
-
-    all[
-      state.current.id
-    ] =
-      {
-
-        index:
-          wheelIndex,
-
-        emoji:
-          rating.emoji,
-
-        label:
-          rating.label
-
-      };
-
-
-    localStorage.setItem(
-
-      STORAGE.ratings,
-
-      JSON.stringify(
-        all
-      )
-
-    );
-
-
-    $("#ratingOverlay")
-      .classList
-      .remove(
-        "open"
-      );
-
-
-    renderRating();
-
-
-    toast(
-      `Saved · ${rating.emoji} ${rating.label}`
-    );
-
-  };
+.onclick =
+() => {
+const rating =
+RATINGS[
+wheelIndex
+];
+const all =
+loadRatings();
+all[
+state.current.id
+] =
+{
+index:
+wheelIndex,
+emoji:
+rating.emoji,
+label:
+rating.label
+};
+localStorage.setItem(
+STORAGE.ratings,
+JSON.stringify(
+all
+)
+);
+$("#ratingOverlay")
+.classList
+.remove(
+"open"
+);
+renderRating();
+toast(
+`Saved · ${rating.emoji} ${rating.label}`
+);
+confettiBurst();
+};
 
 
 /* =========================================================
@@ -13373,37 +13322,30 @@ $("#passTrack")
 ========================================================= */
 
 function renderSearch(
-  query = ""
+query = ""
 ) {
-
-  const cleaned =
-    query
-      .trim()
-      .toLowerCase();
-
-
-  const results =
-    EVENTS.filter(
-      event => {
-
-        const text =
-          [
-            event.name,
-            event.tagline,
-            event.venue,
-            event.area,
-            event.address
-          ]
-          .join(" ")
-          .toLowerCase();
-
-
-        return text.includes(
-          cleaned
-        );
-
-      }
-    );
+const cleaned =
+query
+.trim()
+.toLowerCase();
+const results =
+EVENTS.filter(
+event => {
+const text =
+[
+event.name,
+event.tagline,
+event.venue,
+event.area,
+event.address
+]
+.join(" ")
+.toLowerCase();
+return text.includes(
+cleaned
+);
+}
+);
 
 
   if (
@@ -13583,14 +13525,12 @@ function renderSearch(
 
 
 $("#searchInput")
-  .oninput =
-  event => {
-
-    renderSearch(
-      event.target.value
-    );
-
-  };
+.oninput =
+event => {
+renderSearch(
+event.target.value
+);
+};
 
 
 /* =========================================================

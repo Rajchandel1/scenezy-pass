@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "label": "update: make the setting sectioon of the admin responsive it had a horizontal scrollbar so fix that conetnt is expanding outside",
+  "createdAt": "2026-10-05T05:49:56.633Z",
+  "entries": [
+    {
+      "path": "admin.html",
+      "existed": true,
+      "directory": false
+    }
+  ]
+}

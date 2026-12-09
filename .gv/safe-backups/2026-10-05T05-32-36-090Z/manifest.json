@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "label": "update: i cant see the passes cards Uncaught TypeError: Cannot read properties of null (reading 'addEventListener'at index.html:",
+  "createdAt": "2026-10-05T05:32:36.107Z",
+  "entries": [
+    {
+      "path": "index.html",
+      "existed": true,
+      "directory": false
+    }
+  ]
+}
