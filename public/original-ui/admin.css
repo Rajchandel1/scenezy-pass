@@ -1,0 +1,27 @@
+/* Keep the control room complete while access or data is unavailable. */
+.admin-access-stage{min-height:calc(100svh - 180px);display:grid;place-items:center;padding:28px 0}
+.admin-access-card{width:min(100%,620px);padding:clamp(26px,5vw,56px);text-align:center;background:radial-gradient(ellipse at 50% 0,#eff6dc,transparent 65%),#fff;border:1px solid var(--line);border-radius:26px;box-shadow:0 20px 65px #28331209}
+.admin-access-art{position:relative;width:100px;height:100px;display:grid;place-items:center;background:#191c16;border-radius:26px;margin:0 auto 30px;box-shadow:0 12px 26px #191c161a;transform:rotate(-5deg)}
+.admin-access-art img{object-fit:contain;padding:7px;transform:rotate(5deg)}
+.admin-access-badge{position:absolute;bottom:-9px;right:-9px;width:34px;height:34px;display:grid;place-items:center;background:var(--lime);color:var(--ink);border:3px solid #fff;border-radius:50%;transform:rotate(5deg)}
+.admin-access-badge .ico{width:18px;height:18px}
+.admin-access-card>.eyebrow{font-size:10px;letter-spacing:.17em;color:#737865;margin-bottom:15px}
+.admin-access-card h1{font-size:clamp(30px,4vw,44px);line-height:1.08}
+.admin-access-card>p{max-width:430px;margin:17px auto 26px;color:#71716b;font-weight:500;line-height:1.8;overflow-wrap:anywhere}
+.admin-access-actions{display:flex;flex-direction:column;align-items:center;gap:19px}
+.admin-access-actions>.primary{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 23px;border:1px solid #c4d390;box-shadow:0 3px 0 #2028150c}
+.admin-access-actions .sz-google-icon{margin-right:0}
+.admin-home-link{display:inline-flex;align-items:center;gap:5px;font-size:12px;text-decoration:none;color:#71716b}
+.admin-home-link:hover{color:#151515}
+.admin-home-link .ico{width:14px;height:14px}
+.admin-access-foot{border-top:1px solid #e8e9e1;padding-top:20px;margin-top:30px;display:flex;align-items:center;justify-content:center;gap:7px;color:#828677;font-size:10px;font-weight:500;line-height:1.6}
+.admin-access-foot .ico{width:14px;height:14px;flex-shrink:0}
+.admin-connect-spinner{width:44px;height:44px;border:3px solid #e4e9d6;border-top-color:#7d971f;border-radius:50%;animation:sz-spin .85s linear infinite;margin:0 auto 26px}
+.side .nav:disabled{opacity:.38;cursor:default}
+.side footer .ico{color:#d8ff3e;flex-shrink:0}
+.side footer small{color:#aaa;line-height:1.8}
+.bottom a{text-decoration:none;color:inherit}
+.admin-category-form{display:grid;gap:14px;margin-top:24px;padding-top:20px;border-top:1px solid #deded6}.admin-category-form label{display:grid;gap:8px}.admin-category-form select{width:100%;padding:12px;border:1px solid #deded6;border-radius:9px;background:white;font:inherit}
+#adminConnection{max-width:180px;font-size:10px}
+@media(max-width:500px){.admin-access-stage{padding:18px 0;min-height:calc(100svh - 175px)}.admin-access-card{border-radius:20px;padding:30px 22px}.admin-access-art{width:84px;height:84px;margin-bottom:26px}.admin-access-art img{width:68px;height:68px}.admin-access-foot{font-size:9px}.top .avatar:disabled{display:none}}
+@media(prefers-reduced-motion:reduce){.admin-connect-spinner{animation:none}}

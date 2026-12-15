@@ -5,6 +5,22 @@ const googleIcon='<svg class="sz-google-icon" viewBox="0 0 24 24" aria-hidden="t
 function decorateGoogleButtons(){document.querySelectorAll('button').forEach(button=>{const login=/google/i.test(button.textContent)||button.dataset.action==='signin'||(button.dataset.action==='editprofile'&&/sign in/i.test(button.textContent))||/SZ\.login/.test(button.getAttribute('onclick')||'');if(login&&!button.querySelector('.sz-google-icon')){button.insertAdjacentHTML('afterbegin',googleIcon);button.classList.add('sz-google-button');}});}
 new MutationObserver(decorateGoogleButtons).observe(document.body,{childList:true,subtree:true,characterData:true});decorateGoogleButtons();
 window.addEventListener('pageshow',event=>{if(!event.persisted)return;scenezyNavigating=false;document.querySelectorAll('.sz-button-loading').forEach(button=>{button.classList.remove('sz-button-loading');button.removeAttribute('aria-busy');button.disabled=false;});});
-window.SZ={async api(path,body){const res=await fetch('/api/'+path,body===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});let d;try{d=await res.json()}catch{throw Error('Server response unavailable')}if(!res.ok)throw Error(d.error||'Request failed');return d;},async withLoading(fn){const button=scenezyTrigger,disabled=button?.disabled;if(button?.classList.contains("sz-button-loading"))return await fn();if(button){button.classList.add("sz-button-loading");button.setAttribute("aria-busy","true");if("disabled" in button)button.disabled=true;}try{return await fn()}finally{if(button&&!scenezyNavigating){button.classList.remove("sz-button-loading");button.removeAttribute("aria-busy");if("disabled" in button)button.disabled=disabled;}}},redirect(url){location.assign(url);scenezyNavigating=true;},ready(){document.body.classList.add('scenezy-ready')},async login(portal){return this.withLoading(async()=>this.redirect((await this.api('oauth',{portal})).url))}};
+window.SZ={async api(path,body){
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000);
+  try{
+    let res;
+    try{res=await fetch('/api/'+path,{...(body===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),signal:controller.signal})}
+    catch(error){if(controller.signal.aborted)throw Error('This is taking longer than expected. Please try again.');throw Error('Could not connect to Scenezy. Check your connection and try again.')}
+    let data;
+    try{data=await res.json()}
+    catch{
+      if(controller.signal.aborted)throw Error('This is taking longer than expected. Please try again.');
+      console.error('Scenezy API returned an unreadable response',{path,status:res.status});
+      throw Object.assign(new Error(res.status>=500?'Scenezy is having trouble loading your data. Please try again.':'The server returned an unexpected response. Refresh the page and try again.'),{status:res.status});
+    }
+    if(!res.ok)throw Object.assign(new Error(data?.error||'Unable to complete this request. Please try again.'),{status:res.status});
+    return data;
+  }finally{clearTimeout(timeout)}
+},async withLoading(fn){const button=scenezyTrigger,disabled=button?.disabled;if(button?.classList.contains("sz-button-loading"))return await fn();if(button){button.classList.add("sz-button-loading");button.setAttribute("aria-busy","true");if("disabled" in button)button.disabled=true;}try{return await fn()}finally{if(button&&!scenezyNavigating){button.classList.remove("sz-button-loading");button.removeAttribute("aria-busy");if("disabled" in button)button.disabled=disabled;}}},redirect(url){location.assign(url);scenezyNavigating=true;},ready(){document.body.classList.add('scenezy-ready')},async login(portal,next){return this.withLoading(async()=>this.redirect((await this.api('oauth',{portal,next})).url))}};
 
 window.addEventListener("error",()=>{const loading=document.querySelector(".scenezy-loading");if(loading&&!document.body.classList.contains("scenezy-ready")){loading.querySelector(".sz-loader-message").textContent="Your scene could not load. Please try again.";loading.querySelector(".sz-loader-retry").hidden=false;};});

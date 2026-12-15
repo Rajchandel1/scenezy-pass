@@ -14,6 +14,14 @@ npm test
 npm run dev -- --port 3000
 ```
 
+Development uses `.next-dev`; production builds and `npm start` use `.next`. This keeps a production build from overwriting a running development server's generated files. Restart an existing development server once after updating this configuration.
+
+Event cards open `/events/[id]` with live tier availability, quantity selection and a booking summary. Migration `0003_booking_details.sql` adds atomic, idempotent free booking and returns one private QR ticket per attendee in My Passes. Paid tiers display their prices; payment confirmation and paid ticket issuance remain disabled until a payment provider is connected. The organizer's existing check-in API validates the ticket code against the event and rejects duplicate scans.
+
+Saved events update immediately and persist in account-scoped local storage. A background queue syncs the latest desired state, retries connection failures on focus/online, and rolls back permanent rejections. Guest saves transfer to the account after sign-in. No ticket codes or auth tokens are stored in this favorites cache.
+
+The transaction-only database test can be run with `$env:RUN_DB_TESTS='1'; node --test scripts/booking-db.test.mjs`. It rolls back all test users, events, bookings, tickets and check-ins.
+
 Do not delete or reset your existing Supabase database. The first two Drizzle migrations are unchanged. `0002_original_ui.sql` adds profile fields and authorized workspace/ticket queries; the migration command also syncs the admin whitelist.
 
 `DATABASE_URL` must use Supabase Session Pooler port 5432 or a direct connection. `APP_ORIGIN=http://localhost:3000` should match the actual browser origin. The Google provider client ID and secret stay in Supabase Auth. Register the three portal callback URLs described in `.env.example` / `docs/V9-README.md`. The older Google token exchange error is a separate provider configuration issue; this UI update cannot resolve it without the provider's actual error.

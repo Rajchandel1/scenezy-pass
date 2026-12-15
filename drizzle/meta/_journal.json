@@ -22,6 +22,20 @@
       "when": 1796716802000,
       "tag": "0002_original_ui",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796716803000,
+      "tag": "0003_booking_details",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796716804000,
+      "tag": "0004_staff_categories",
+      "breakpoints": true
     }
   ]
 }
