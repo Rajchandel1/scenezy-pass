@@ -1,0 +1,3 @@
+import {page} from '../../../lib/policies.mjs';
+export const dynamic='force-dynamic';
+export function GET(){return new Response(page('Payment status','<div class="sz-policy-notice"><h2 id="paymentHeading">Verifying your payment…</h2><p id="paymentMessage" role="status" aria-live="polite">Please do not make another payment for this booking.</p><p id="paymentReference"></p><button class="sz-policy-action" id="paymentRefresh">Check payment status</button></div><p><a href="/?page=tickets">Open My Passes ↗</a></p><p><a href="/contact-us">Contact booking support</a></p>','<script src="/original-ui/payment-return.js" defer></script>'),{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','X-Robots-Tag':'noindex'}});}

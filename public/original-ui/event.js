@@ -12,6 +12,7 @@ const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true">'+symbols[name
 const money = paise => Number(paise) === 0 ? 'Free' : new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:Number(paise)%100?2:0}).format(Number(paise)/100);
 const eventId = location.pathname.split('/').filter(Boolean)[1];
 let eventData=null, user=null, selectedTier='', quantity=1, booking=false, bookingError='', toastTimer, confirmedBooking=null,bookingObserver=null;
+let paymentAvailability={available:false},checkoutPhone='',checkoutAccepted=false;
 let storage; try {storage=localStorage;} catch {}
 const favorites = new ScenezySavedStore({storage,api:(...args)=>SZ.api(...args),onError:message=>toast(message)});
 favorites.subscribe(updateSavedButton);
@@ -58,15 +59,20 @@ function renderBooking() {
     <div class="quantity-row"><div><div class="quantity-label">02 / Bring your people</div><div class="quantity-hint">Up to ${max||10} tickets per booking</div></div><div class="quantity-stepper"><button id="quantityMinus" data-action="minus" aria-label="Remove one ticket" ${booking||quantity<=1?'disabled':''}>−</button><input id="ticketQuantity" aria-label="Ticket quantity" inputmode="numeric" type="number" min="1" max="${max||1}" value="${quantity}" ${booking||!max?'disabled':''}><button id="quantityPlus" data-action="plus" aria-label="Add one ticket" ${booking||quantity>=max?'disabled':''}>+</button></div></div>
     <hr class="booking-rule"><div class="summary-row"><span>${escapeHTML(tier?.name||'Tickets')} × ${quantity}</span><b>${money(total)}</b></div><div class="summary-row"><span>Booking fee</span><b>${money(0)}</b></div><div class="summary-row summary-total"><span>Total</span><b>${money(total)}</b></div>
     ${bookingError?'<p class="booking-message booking-error" role="alert">'+escapeHTML(bookingError)+'</p>':''}
-    ${total>0?'<p class="booking-message">Online checkout for this tier is not available yet. Paid tickets will be issued after payment is confirmed.</p>':''}
-    <button id="bookTicketsButton" class="book-button ${booking?'sz-button-loading':''}" data-action="book" ${booking||!max||total>0?'disabled':''} ${booking?'aria-busy="true"':''}>${booking?'Confirming your booking':!max?'Tickets unavailable':total>0?'Checkout opens soon':user?'Book '+quantity+' ticket'+(quantity===1?'':'s'):'Sign in with Google to book'} ${!booking&&max&&total===0?icon('arrow'):''}</button>
-    <div class="booking-trust">${icon('shield')} Unique QR code for every confirmed ticket</div>`;
+    ${total>0?ScenezyCheckout.fields():''}
+    ${total>0&&!paymentAvailability.available?'<p class="booking-message">Online payments are awaiting activation. You can review ticket prices and booking policies. No money will be collected until payment services are enabled.</p>':''}
+    ${total>0&&paymentAvailability.mode==='sandbox'?'<p class="booking-message">Sandbox checkout: test payments only. No valid entry ticket will be issued.</p>':''}
+    <button id="bookTicketsButton" class="book-button ${booking?'sz-button-loading':''}" data-action="book" ${booking||!max||(total>0&&!paymentAvailability.available&&user)?'disabled':''} ${booking?'aria-busy="true"':''}>${booking?'Processing booking…':!max?'Tickets unavailable':!user?'Sign in with Google to book':total>0?paymentAvailability.available?'Pay '+money(total):'Payments awaiting activation':'Book '+quantity+' ticket'+(quantity===1?'':'s')} ${!booking&&max?icon('arrow'):''}</button>
+    <div class="booking-trust">${icon('shield')} Unique QR code for every confirmed ticket</div><nav class="sz-booking-policy-links" aria-label="Booking information"><a href="/refund-policy">Cancellation & refunds</a><a href="/shipping-policy">Ticket delivery</a><a href="/contact-us">Booking support</a></nav>`;
+  if($('checkoutPhone'))$('checkoutPhone').value=checkoutPhone;
+  if($('checkoutConsent'))$('checkoutConsent').checked=checkoutAccepted;
   if(previousFocus&&$(previousFocus)&&!$(previousFocus).disabled)$(previousFocus).focus({preventScroll:true});
 }
 async function loadEvent() {
-  const [details,session]=await Promise.allSettled([SZ.api('events/'+encodeURIComponent(eventId)),SZ.api('me')]);
+  const [details,session,payments]=await Promise.allSettled([SZ.api('events/'+encodeURIComponent(eventId)),SZ.api('me'),ScenezyCheckout.availability()]);
   if(details.status!=='fulfilled')throw details.reason;
   eventData=details.value;user=session.status==='fulfilled'?session.value:null;
+  paymentAvailability=payments.status==='fulfilled'?payments.value:{available:false};
   favorites.reconcile(user?.id);
   const selection=readSession(selectionKey());
   selectedTier=eventData.tiers.find(t=>t.id===selection?.tier&&Number(t.remaining)>0)?.id||eventData.tiers.find(t=>Number(t.remaining)>0)?.id||eventData.tiers[0]?.id||'';
@@ -80,13 +86,25 @@ async function login() {saveSelection();await SZ.login('customer',location.pathn
 async function book() {
   if(booking||!limit())return;
   if(!user){await SZ.withLoading(login);return;}
-  if(Number(selected()?.price)>0)return;
+  const paid=Number(selected()?.price)>0;
+  let checkoutDetails;
+  if(paid){
+    if(!paymentAvailability.available){bookingError='Payments are not enabled yet.';renderBooking();return;}
+    try{checkoutDetails=ScenezyCheckout.details();}catch(error){bookingError=error.message;renderBooking();return;}
+    checkoutPhone=checkoutDetails.phone;checkoutAccepted=checkoutDetails.accepted;
+  }
   booking=true;bookingError='';renderBooking();
   let request=readSession(bookingKey());
   if(!request||request.tier!==selectedTier||request.quantity!==quantity||request.status==='confirmed'){
     request={tier:selectedTier,quantity,request:crypto.randomUUID(),status:'pending'};writeSession(bookingKey(),request);
   }
   try {
+    if(paid){
+      const hold=await SZ.api('reserve',{tier:selectedTier,qty:quantity,request:request.request});
+      writeSession(bookingKey(),{...request,booking:hold.id,status:'pending'});
+      await ScenezyCheckout.pay(hold,checkoutDetails.phone,checkoutDetails.accepted);
+      return;
+    }
     const result=await SZ.api('book',{tier:selectedTier,qty:quantity,request:request.request});
     confirmedBooking=result.booking_id;
     writeSession(bookingKey(),{...request,status:'confirmed',booking:confirmedBooking});
@@ -102,7 +120,9 @@ async function book() {
   } finally {booking=false;renderBooking();}
 }
 $('accountButton')?.addEventListener('click',()=>user?location.assign('/?page=profile'):SZ.withLoading(login).catch(error=>toast(error.message)));
+$('eventContent').addEventListener('input',event=>{if(event.target.id==='checkoutPhone')checkoutPhone=event.target.value;});
 $('eventContent').addEventListener('change',event=>{
+  if(event.target.id==='checkoutConsent'){checkoutAccepted=event.target.checked;return;}
   if(event.target.name==='ticketTier'){selectedTier=event.target.value;quantity=Math.max(1,Math.min(limit()||1,quantity));}
   else if(event.target.id==='ticketQuantity')quantity=Math.max(1,Math.min(limit()||1,Math.trunc(Number(event.target.value))||1));
   else return;

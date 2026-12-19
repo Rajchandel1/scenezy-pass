@@ -36,6 +36,27 @@
       "when": 1796716804000,
       "tag": "0004_staff_categories",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796716805000,
+      "tag": "0005_cashfree_payments",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796716806000,
+      "tag": "0006_cashfree_expiry_window",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796716807000,
+      "tag": "0007_renew_checkout_window",
+      "breakpoints": true
     }
   ]
 }

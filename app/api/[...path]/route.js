@@ -36,6 +36,18 @@ if(!post&&path==='tickets'){const tickets=await rpc('my_ticket_details',{});retu
 if(!post&&path==='saved')return reply(await result(s.from('saved_events').select('event_id')));
 if(post&&path==='save'){if(!isUUID(b.id)||typeof b.saved!=='boolean')fail('Invalid saved event',400);return reply(await result(b.saved?s.from('saved_events').upsert({user_id:user.id,event_id:b.id},{ignoreDuplicates:true}):s.from('saved_events').delete().eq('user_id',user.id).eq('event_id',b.id)));}
 const actions={reserve:['reserve',{p_tier:b.tier,p_qty:b.qty,p_request:b.request}],free:['confirm_free',{p_id:b.id}],cancel:['cancel_hold',{p_id:b.id}],create:['create_event',{p_name:b.name,p_city:b.city,p_venue:b.venue,p_category:b.category,p_description:b.description,p_date:b.date,p_tiers:b.tiers}],approve:['approve_event',{p_id:b.id,p_status:b.status}],scan:['scan',{p_code:b.code,p_event:b.event}],transfer:['offer_transfer',{p_ticket:b.id,p_email:b.email}],accept:['accept_transfer',{p_secret:b.secret}],revoke:['cancel_transfer',{p_ticket:b.id}]};
-if(post&&path==='checkout')return reply(await paymentProvider.createCheckout());if(post&&Object.hasOwn(actions,path))return reply(await rpc(...actions[path]));fail('Not found',404);
+if(post&&path==='checkout')return reply(await paymentProvider.createCheckout(b,user));
+if(post&&path==='payment-status'){
+ if(!isUUID(b.id))fail('Invalid booking reference',400);
+ const owned=await result(s.from('bookings').select('id').eq('id',b.id).eq('user_id',user.id).maybeSingle());
+ if(!owned)fail('Booking not found',404);
+ return reply(await paymentProvider.reconcile(owned.id));
+}
+if(post&&path==='refund-unfulfilled'){
+ if(!admin)fail('Forbidden',403);
+ if(!isUUID(b.id))fail('Invalid booking reference',400);
+ return reply(await paymentProvider.refund(b.id));
+}
+if(post&&Object.hasOwn(actions,path))return reply(await rpc(...actions[path]));fail('Not found',404);
 }catch(e){if(!e.status)console.error('Request failed');return reply({error:e.status?e.message:'Internal server error'},e.status||500);}}
 export const GET=handler;export const POST=handler;

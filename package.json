@@ -11,6 +11,8 @@
     "build": "next build",
     "start": "next start",
     "test": "node --test scripts/*.test.mjs",
+    "test:smoke": "node scripts/production-smoke.mjs",
+    "test:release": "npm test && npm run build && npm run test:smoke",
     "db:migrate": "node scripts/migrate.mjs",
     "db:generate": "drizzle-kit generate --custom",
     "db:studio": "drizzle-kit studio --host 127.0.0.1",

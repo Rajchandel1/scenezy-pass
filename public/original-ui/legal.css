@@ -1,0 +1,36 @@
+:root{--legal-bg:#f6f5ef;--legal-surface:#fdfcf8;--legal-text:#151515;--legal-muted:#53564d;--legal-border:#b4b8aa;--legal-accent:#d8ff3e;--legal-accent-fg:#151515;--legal-focus:#486400}
+@media(prefers-color-scheme:dark){:root{--legal-bg:#171916;--legal-surface:#242721;--legal-text:#f5f6ee;--legal-muted:#c4c9bc;--legal-border:#737b69;--legal-accent:#d8ff3e;--legal-accent-fg:#151515;--legal-focus:#d8ff3e}}
+.sz-legal-footer{box-sizing:border-box;max-width:100%;padding:32px 24px 110px;margin-top:32px;border-top:1px solid var(--legal-border);background:var(--legal-bg);color:var(--legal-text);font:500 14px/1.6 Manrope,Arial,sans-serif;overflow-wrap:anywhere}
+.sz-legal-footer strong{font:700 26px/1.2 'Space Grotesk',Arial,sans-serif;letter-spacing:-1px}
+.sz-legal-footer p,.sz-legal-footer small{color:var(--legal-muted);font-size:12px}
+.sz-legal-footer nav{display:flex;position:static;flex-wrap:wrap;gap:4px 24px;margin:16px 0;background:transparent;width:100%;height:auto}
+.sz-legal-footer a,.sz-booking-policy-links a{color:var(--legal-text);text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;font-size:13px}
+.sz-profile-legal{margin:24px 0;color:var(--legal-text)}
+.sz-profile-legal h3{margin-bottom:12px}
+.sz-profile-legal a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 14px;background:var(--legal-surface);color:var(--legal-text);border-bottom:1px solid var(--legal-border);text-decoration:none;font-size:13px}
+.sz-checkout-fields{margin:20px 0;color:var(--legal-text);background:var(--legal-surface);padding:16px;border:1px solid var(--legal-border);border-radius:12px;font:500 14px/1.6 Manrope,Arial,sans-serif;overflow-wrap:anywhere}
+.sz-checkout-fields>label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.sz-checkout-fields input[type=tel]{box-sizing:border-box;width:100%;min-height:48px;padding:12px;border:1px solid var(--legal-border);border-radius:8px;background:var(--legal-bg);color:var(--legal-text);font-size:16px}
+.sz-checkout-fields .sz-checkout-consent{display:flex;align-items:flex-start;gap:12px;margin:16px 0;font-size:12px;font-weight:500;min-height:44px}
+.sz-checkout-consent input{appearance:auto!important;width:22px!important;height:22px!important;flex:0 0 22px;margin:3px 0;accent-color:var(--legal-focus)}
+.sz-checkout-fields a{color:var(--legal-text);text-decoration:underline;text-underline-offset:3px}
+.sz-checkout-note{font-size:12px;color:var(--legal-muted)}
+.sz-booking-policy-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px;margin-top:12px}
+.sz-policy-page{margin:0;background:var(--legal-bg);color:var(--legal-text);font:500 16px/1.75 Manrope,Arial,sans-serif}
+.sz-policy-header{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1050px;margin:auto;padding:20px 24px;border-bottom:1px solid var(--legal-border)}
+.sz-policy-header a{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--legal-text);text-decoration:none;font-weight:800}
+.sz-policy-header img{width:42px;height:42px;border-radius:9px}
+.sz-policy-header .sz-wordmark{font:700 27px 'Space Grotesk',Arial,sans-serif;letter-spacing:-1.2px}
+.sz-policy-main{width:min(760px,calc(100% - 40px));margin:48px auto 64px;overflow-wrap:anywhere}
+.sz-policy-main h1{font:700 clamp(35px,7vw,64px)/1.04 'Space Grotesk',Arial,sans-serif;letter-spacing:-.06em;margin:16px 0 24px;text-wrap:balance}
+.sz-policy-main h2{font:700 23px/1.3 'Space Grotesk',Arial,sans-serif;letter-spacing:-.035em;margin:32px 0 12px}
+.sz-policy-main p{color:var(--legal-muted);margin:0 0 16px}
+.sz-policy-main a{color:var(--legal-text);text-decoration:underline;text-underline-offset:4px}
+.sz-policy-kicker{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.sz-policy-notice{padding:16px;border:1px solid var(--legal-border);border-radius:10px;background:var(--legal-surface);margin:24px 0}
+.sz-policy-action{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--legal-accent);color:var(--legal-accent-fg)!important;padding:12px 24px;border:1px solid var(--legal-border);border-radius:9px;font-size:14px;font-weight:800;cursor:pointer;text-decoration:none!important}
+.sz-policy-action:disabled{opacity:.7;cursor:wait}
+.sz-legal-footer a:focus-visible,.sz-profile-legal a:focus-visible,.sz-checkout-fields :focus-visible,.sz-policy-page :focus-visible,.sz-booking-policy-links a:focus-visible{outline:3px solid var(--legal-focus);outline-offset:4px}
+@media(min-width:769px){.sz-legal-footer{padding-bottom:32px}.sz-policy-main{margin-top:64px}}
+@media(max-width:480px){.sz-policy-header{padding:12px 20px}.sz-policy-header .sz-wordmark{font-size:23px}.sz-legal-footer nav{gap:0 16px}.sz-checkout-fields{padding:12px}}
+@media(prefers-reduced-motion:reduce){.sz-checkout-fields *,.sz-policy-page *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
